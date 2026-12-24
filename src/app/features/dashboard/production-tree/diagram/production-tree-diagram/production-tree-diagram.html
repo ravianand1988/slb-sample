@@ -11,6 +11,17 @@
     >
       <title>{{ diagram().title }}</title>
       <desc>Production tree schematic canvas.</desc>
+      <g class="production-tree__connections" aria-hidden="true">
+        @for (connection of renderedConnections(); track connection.id) {
+          <path
+            class="production-tree__connection"
+            [attr.d]="connection.path"
+            [attr.stroke]="connection.color"
+          >
+            <title>{{ connection.label }}</title>
+          </path>
+        }
+      </g>
     </svg>
   </div>
 </section>

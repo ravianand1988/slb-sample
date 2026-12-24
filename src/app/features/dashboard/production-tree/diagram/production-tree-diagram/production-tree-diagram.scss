@@ -31,3 +31,11 @@
   height: auto;
   background: #f8fafc;
 }
+
+.production-tree__connection {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
