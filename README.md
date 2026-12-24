@@ -1,59 +1,78 @@
-# SlbSample
+# SLB OneSubsea production-tree dashboard sample
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.5.
+An Angular project for an interactive production-tree monitoring dashboard. It demonstrates a responsive workspace shell, an SVG process schematic, equipment details, and local valve controls. This is a portfolio/demo project, not an official SLB product and not connected to field equipment or telemetry.
 
-## Development server
+## Dashboard features
 
-To start a local development server, run:
+- Production, annulus, chemical-injection, and flowline branches rendered from typed diagram data.
+- Equipment selection with a details panel for valve states and instrument readings.
+- Zoom controls, wheel zoom, and pointer-based panning for the schematic.
+- A Material slide toggle for controllable demo valves. Commands update local in-memory state, and the valve symbol changes with its state.
+- Responsive navigation and dashboard layout.
+- Visible labeling for simulated data.
 
-```bash
-ng serve
+## Data and limitations
+
+`src/app/features/dashboard/production-tree/data/production-tree.mock.ts` is an illustrative fixture. Equipment, topology, thresholds, states, and readings are simulated examples. Instrument readings are marked uncertain. The project has no approved well schematic, validated production readings, or connection to an operational system. Do not use the fixture to assess or operate a real well.
+
+Valve commands only update the local Angular service state. They are not sent to equipment or an API.
+
+## Structure
+
+```text
+src/app/
+  app.html / app.scss                         # Workspace shell and navigation
+  features/dashboard/dashboard/               # Dashboard composition and state wiring
+  features/dashboard/production-tree/
+    data/                                     # Illustrative schematic fixture
+    models/                                   # Equipment, measurements, geometry, connections
+    state/                                    # Selection, viewport, and local command state
+    diagram/                                  # SVG rendering, junctions, zoom, and pan
+    equipment-symbols/                        # Process, valve, and instrument symbols
+    equipment-details/                        # Selected equipment and valve control
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The diagram model is renderer-independent. Equipment endpoints resolve from symbol ports; connections can also use named shared junctions and free points. The SVG component owns rendering and viewport interactions, while `ProductionTreeService` owns selection, viewport, and local demo command state.
 
-## Code scaffolding
+See the [production-tree feature README](src/app/features/dashboard/production-tree/README.md) for the model and interaction details, and the [production-tree TODO](src/app/features/dashboard/production-tree/TODO.md) for planned test and performance work.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run locally
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requires a Node.js version supported by the installed Angular CLI and npm.
 
 ```bash
-ng generate --help
+npm ci
+npm start
 ```
 
-## Building
+Open `http://localhost:4200/`. The Angular development server reloads when source files change.
 
-To build the project run:
+## Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+The default build uses Angular's production configuration. The HTML currently links to Google Fonts, so production builds need network access to inline those fonts. For a development-config build, run:
 
 ```bash
-ng test
+npx ng build --configuration development
 ```
 
-## Running end-to-end tests
+## Tests and performance
 
-For end-to-end (e2e) testing, run:
+Run the configured Angular unit-test target with:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The current specs are starter-level coverage; service, diagram, and valve-toggle behavior still need focused unit tests. Playwright end-to-end configuration and browser setup have not been added yet. The [TODO](src/app/features/dashboard/production-tree/TODO.md) tracks the intended unit and E2E scenarios, along with performance baselines, profiling, budgets, and optimization validation.
 
-## Additional Resources
+## Tech stack
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular 22 standalone components and signals
+- Angular Material
+- TypeScript and SVG
+- Vitest through Angular's unit-test builder
+- Playwright E2E tests planned
