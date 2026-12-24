@@ -1,8 +1,18 @@
-<p>dashboard works!</p>
-<canvas
-  #slbCanvas
-  class="slb-equipments"
-  id="slbEquipments"
-  width="800"
-  height="600"
-></canvas>
+<main class="dashboard">
+  <div class="dashboard__content">
+    <app-production-tree-diagram
+      [diagram]="diagram()"
+      [selectedEquipmentId]="selectedEquipmentId()"
+      [viewport]="viewport()"
+      (equipmentSelected)="selectEquipment($event)"
+      (viewportChanged)="setViewport($event)"
+    ></app-production-tree-diagram>
+
+    <aside class="dashboard__details" aria-label="Selected equipment details">
+      <app-equipment-details
+        [equipment]="selectedEquipment()"
+        (commandRequested)="executeCommand($event)"
+      ></app-equipment-details>
+    </aside>
+  </div>
+</main>

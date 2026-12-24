@@ -30,8 +30,9 @@ features/dashboard/
 
 - `EquipmentBase.position` is the **center** of the symbol in `coordinateSpace` units.
 - `EquipmentBase.size` is the symbol's rendered width and height in those same units. The renderer uses these bounds to calculate ports.
-- Every connection endpoint names both an equipment ID and a port (`north`, `east`, `south`, `west`, or `center`). The renderer resolves ports against the equipment center and size.
-- `PipelineConnection.points` are optional intermediate bend points, ordered from `from` to `to`. They do not replace the endpoint ports.
+- A connection endpoint can name an equipment ID and port (`north`, `east`, `south`, `west`, or `center`), reference a shared diagram junction, or provide a free coordinate.
+- `PipelineConnection.points` are optional intermediate bend points, ordered from `from` to `to`.
+- Multiple connections can reference one junction ID to form a branch. Junctions are listed in `ProductionTreeDiagram.junctions`.
 
 This keeps layout decisions in diagram data and makes line attachment predictable when symbols move or change size.
 
@@ -49,6 +50,8 @@ These components live inside the production-tree feature because their visuals a
 
 The diagram emits an equipment ID when a user selects a symbol. Dashboard state resolves that ID to the typed equipment model and passes it to the details panel. A user command flows back through the state/service boundary, where a simulator or backend can later handle it. Diagram selection and viewport changes remain separate from equipment readings and command results.
 
+The dashboard currently uses `ProductionTreeService` for diagram, selection, and viewport state. Equipment symbol selection opens its details panel, mock valve open/close commands update the service signal and rerender the symbol, and the diagram supports responsive sizing, zoom controls, wheel zoom, and background drag panning.
+
 ## Current mock implementation
 
-`data/production-tree.mock.ts` contains an illustrative slice of the schematic. `state/production-tree.service.ts` exposes the diagram and selected equipment as read-only signals, supports equipment selection, and applies local open/close/reset commands to controllable valves. Components can inject this service without owning duplicate diagram state. The mock data is not connected to a live equipment system.
+`data/production-tree.mock.ts` contains an illustrative slice of the schematic with simulated readings. Those readings are not validated against an equipment system. A complete layout and validated readings require an authoritative schematic and measurement source.

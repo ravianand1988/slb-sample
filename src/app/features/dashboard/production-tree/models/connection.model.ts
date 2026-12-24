@@ -8,12 +8,24 @@ export interface ConnectionEndpoint {
   port: EquipmentPort;
 }
 
+/** A named point lets multiple connections share a branch junction. */
+export interface JunctionEndpoint {
+  junctionId: string;
+}
+
+/** An unconnected pipe end or an inline coordinate. */
+export interface FreePointEndpoint {
+  point: DiagramPoint;
+}
+
+export type PipelineEndpoint = ConnectionEndpoint | JunctionEndpoint | FreePointEndpoint;
+
 export interface PipelineConnection {
   id: ConnectionId;
-  /** Required symbol port where this line begins. */
-  from: ConnectionEndpoint;
-  /** Required symbol port where this line ends. */
-  to: ConnectionEndpoint;
+  /** Equipment port, named junction, or free coordinate. */
+  from: PipelineEndpoint;
+  /** Equipment port, named junction, or free coordinate. */
+  to: PipelineEndpoint;
   /** Optional bend points between the computed endpoint port positions. */
   points?: DiagramPoint[];
   medium?: 'production' | 'injection' | 'hydraulic' | 'chemical' | 'electrical' | 'unknown';

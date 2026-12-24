@@ -1,9 +1,23 @@
-<title>{{ instrument().tag }} — {{ readingText() }}</title>
-<path class="instrument-symbol__connector" d="M8 29h14" />
-<circle class="instrument-symbol__bubble" cx="45" cy="29" r="22" />
-<path class="instrument-symbol__connector" d="M67 29h57" />
-<text class="instrument-symbol__kind" x="45" y="27" text-anchor="middle">
-  {{ instrument().instrumentKind === 'pressure-transmitter' ? 'P' : instrument().instrumentKind === 'temperature-transmitter' ? 'T' : instrument().instrumentKind === 'flow-meter' ? 'F' : 'L' }}
-</text>
-<text class="instrument-symbol__tag" x="45" y="39" text-anchor="middle">{{ instrument().tag }}</text>
-<text class="instrument-symbol__reading" x="70" y="25">{{ readingText() }}</text>
+<svg width="132" height="58" viewBox="0 0 132 58" aria-hidden="true">
+  <title>{{ instrument().tag }} — {{ readingText() }}</title>
+  <path class="instrument-symbol__connector" d="M8 29h14" />
+  <circle class="instrument-symbol__bubble" cx="45" cy="29" r="22" />
+  <path class="instrument-symbol__connector" d="M67 29h57" />
+  <text class="instrument-symbol__kind" x="45" y="27" text-anchor="middle">
+    {{
+      instrument().instrumentKind === 'pressure-transmitter'
+        ? 'P'
+        : instrument().instrumentKind === 'temperature-transmitter'
+          ? 'T'
+          : instrument().instrumentKind === 'flow-meter'
+            ? 'F'
+            : 'L'
+    }}
+  </text>
+  <text class="instrument-symbol__tag" x="45" y="39" text-anchor="middle">
+    {{ instrument().tag }}
+  </text>
+  <text class="instrument-symbol__reading" x="70" y="25">
+    {{ readingText() }}
+  </text>
+</svg>

@@ -2,6 +2,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import type {
   EquipmentCommandRequest,
   EquipmentId,
+  DiagramViewport,
   ProductionTreeDiagram,
   ProductionTreeEquipment,
   ValveEquipment,
@@ -12,9 +13,11 @@ import { PRODUCTION_TREE_MOCK } from '../data/production-tree.mock';
 export class ProductionTreeService {
   private readonly diagramState = signal<ProductionTreeDiagram>(PRODUCTION_TREE_MOCK);
   private readonly selectedEquipmentIdState = signal<EquipmentId | null>(null);
+  private readonly viewportState = signal<DiagramViewport>({ zoom: 1, panX: 0, panY: 0 });
 
   readonly diagram = this.diagramState.asReadonly();
   readonly selectedEquipmentId = this.selectedEquipmentIdState.asReadonly();
+  readonly viewport = this.viewportState.asReadonly();
 
   readonly selectedEquipment = computed(() => {
     const selectedId = this.selectedEquipmentIdState();
@@ -25,6 +28,14 @@ export class ProductionTreeService {
     if (equipmentId === null || this.findEquipment(equipmentId)) {
       this.selectedEquipmentIdState.set(equipmentId);
     }
+  }
+
+  setViewport(viewport: DiagramViewport): void {
+    this.viewportState.set({
+      zoom: Math.min(4, Math.max(0.4, viewport.zoom)),
+      panX: viewport.panX,
+      panY: viewport.panY,
+    });
   }
 
   getEquipment(equipmentId: EquipmentId): ProductionTreeEquipment | undefined {
@@ -59,6 +70,7 @@ export class ProductionTreeService {
   resetMockData(): void {
     this.diagramState.set(PRODUCTION_TREE_MOCK);
     this.selectedEquipmentIdState.set(null);
+    this.viewportState.set({ zoom: 1, panX: 0, panY: 0 });
   }
 
   private findEquipment(equipmentId: EquipmentId): ProductionTreeEquipment | undefined {

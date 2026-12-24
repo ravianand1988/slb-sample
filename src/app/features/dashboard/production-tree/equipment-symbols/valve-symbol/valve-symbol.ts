@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import type { EquipmentId, ValveEquipment } from '../../models';
 
 @Component({
-  selector: 'g[app-valve-symbol]',
+  selector: '[app-valve-symbol]',
+  standalone: true,
   templateUrl: './valve-symbol.html',
   styleUrl: './valve-symbol.scss',
   host: {

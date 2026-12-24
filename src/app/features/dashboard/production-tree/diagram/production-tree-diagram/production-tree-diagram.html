@@ -1,8 +1,24 @@
 <section class="production-tree" [attr.aria-label]="diagram().title">
-  <h2 class="production-tree__title">{{ diagram().title }}</h2>
+  <div class="production-tree__header">
+    <h2 class="production-tree__title">{{ diagram().title }}</h2>
+    <div class="production-tree__toolbar" role="group" aria-label="Diagram zoom controls">
+      <button mat-stroked-button type="button" aria-label="Zoom out" (click)="zoomOut()">−</button>
+      <span class="production-tree__zoom" aria-live="polite">{{ zoomLabel() }}</span>
+      <button mat-stroked-button type="button" aria-label="Zoom in" (click)="zoomIn()">+</button>
+      <button mat-button type="button" (click)="resetViewport()">Reset</button>
+    </div>
+  </div>
 
-  <div class="production-tree__viewport">
+  <div
+    class="production-tree__viewport"
+    (wheel)="onWheel($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+  >
     <svg
+      #diagramSvg
       class="production-tree__svg"
       [attr.viewBox]="viewBox()"
       role="group"
@@ -11,42 +27,60 @@
     >
       <title>{{ diagram().title }}</title>
       <desc>Production tree schematic canvas.</desc>
-      <g class="production-tree__connections" aria-hidden="true">
-        @for (connection of renderedConnections(); track connection.id) {
-          <path
-            class="production-tree__connection"
-            [attr.d]="connection.path"
-            [attr.stroke]="connection.color"
+      <g [attr.transform]="viewportTransform()">
+        <g class="production-tree__connections" aria-hidden="true">
+          @for (connection of renderedConnections(); track connection.id) {
+            <path
+              class="production-tree__connection"
+              [attr.d]="connection.path"
+              [attr.stroke]="connection.color"
+            >
+              <title>{{ connection.label }}</title>
+            </path>
+          }
+        </g>
+        @for (junction of diagram().junctions ?? []; track junction.id) {
+          <circle
+            class="production-tree__junction"
+            [attr.cx]="junction.position.x"
+            [attr.cy]="junction.position.y"
+            r="5"
           >
-            <title>{{ connection.label }}</title>
-          </path>
+            @if (junction.label) { <title>{{ junction.label }}</title> }
+          </circle>
+        }
+        @for (equipment of diagram().equipment; track equipment.id) {
+          @switch (equipment.kind) {
+            @case ('process-equipment') {
+              <g
+                app-process-equipment-symbol
+                [equipment]="equipment"
+                [selected]="selectedEquipmentId() === equipment.id"
+                [attr.transform]="equipmentTransform(equipment, 56, 48)"
+                (equipmentSelected)="selectEquipment($event)"
+              ></g>
+            }
+            @case ('valve') {
+              <g
+                app-valve-symbol
+                [valve]="equipment"
+                [selected]="selectedEquipmentId() === equipment.id"
+                [attr.transform]="equipmentTransform(equipment, 110, 68)"
+                (equipmentSelected)="selectEquipment($event)"
+              ></g>
+            }
+            @case ('instrument') {
+              <g
+                app-instrument-symbol
+                [instrument]="equipment"
+                [selected]="selectedEquipmentId() === equipment.id"
+                [attr.transform]="equipmentTransform(equipment, 132, 58)"
+                (equipmentSelected)="selectEquipment($event)"
+              ></g>
+            }
+          }
         }
       </g>
-      @for (equipment of diagram().equipment; track equipment.id) {
-        @switch (equipment.kind) {
-          @case ('process-equipment') {
-            <g
-              app-process-equipment-symbol
-              [equipment]="equipment"
-              [attr.transform]="equipmentTransform(equipment, 56, 48)"
-            ></g>
-          }
-          @case ('valve') {
-            <g
-              app-valve-symbol
-              [valve]="equipment"
-              [attr.transform]="equipmentTransform(equipment, 110, 68)"
-            ></g>
-          }
-          @case ('instrument') {
-            <g
-              app-instrument-symbol
-              [instrument]="equipment"
-              [attr.transform]="equipmentTransform(equipment, 132, 58)"
-            ></g>
-          }
-        }
-      }
     </svg>
   </div>
 </section>

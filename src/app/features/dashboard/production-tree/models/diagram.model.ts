@@ -1,6 +1,12 @@
 import type { PipelineConnection } from './connection.model';
 import type { ProductionTreeEquipment } from './equipment.model';
-import type { DiagramSize } from './geometry.model';
+import type { DiagramPoint, DiagramSize } from './geometry.model';
+
+export interface DiagramJunction {
+  id: string;
+  position: DiagramPoint;
+  label?: string;
+}
 
 /** Complete, renderer-independent description of a production-tree schematic. */
 export interface ProductionTreeDiagram {
@@ -8,6 +14,8 @@ export interface ProductionTreeDiagram {
   title: string;
   coordinateSpace: DiagramSize;
   equipment: ProductionTreeEquipment[];
+  /** Named shared points used to branch multiple connections. */
+  junctions?: DiagramJunction[];
   connections: PipelineConnection[];
 }
 
