@@ -1,0 +1,59 @@
+<mat-card class="equipment-card">
+  @if (equipment(); as item) {
+    <mat-card-header>
+      <mat-card-title>{{ item.tag }}</mat-card-title>
+      <mat-card-subtitle>{{ item.name }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (item.kind === 'valve') {
+        <dl>
+          <div><dt>Type</dt><dd>{{ item.valveKind }}</dd></div>
+          <div><dt>State</dt><dd>{{ item.state }}</dd></div>
+          @if (item.currentPressure; as pressure) {
+            <div><dt>Current pressure</dt><dd>{{ pressure.value }} {{ pressure.unit }}</dd></div>
+          }
+          @if (item.openThreshold; as threshold) {
+            <div><dt>Open threshold</dt><dd>{{ threshold.value }} {{ threshold.unit }}</dd></div>
+          }
+          @if (item.closeThreshold; as threshold) {
+            <div><dt>Close threshold</dt><dd>{{ threshold.value }} {{ threshold.unit }}</dd></div>
+          }
+        </dl>
+
+        @if (item.isControllable) {
+          <div class="equipment-card__actions">
+            <button mat-flat-button type="button" (click)="requestCommand('open')">Open</button>
+            <button mat-stroked-button type="button" (click)="requestCommand('close')">Close</button>
+          </div>
+        } @else {
+          <p class="equipment-card__note">This valve is read-only.</p>
+        }
+      } @else if (item.kind === 'instrument') {
+        <dl>
+          <div><dt>Instrument</dt><dd>{{ item.instrumentKind }}</dd></div>
+          <div>
+            <dt>Reading</dt>
+            <dd>
+              @if (item.reading; as reading) {
+                {{ reading.value }} {{ reading.unit }}
+                @if (reading.quality) { <span>({{ reading.quality }})</span> }
+              } @else {
+                No reading available
+              }
+            </dd>
+          </div>
+        </dl>
+      } @else {
+        <dl>
+          <div><dt>Equipment type</dt><dd>{{ item.equipmentKind }}</dd></div>
+          @if (item.status) { <div><dt>Status</dt><dd>{{ item.status }}</dd></div> }
+        </dl>
+      }
+
+      @if (item.description) { <p>{{ item.description }}</p> }
+    </mat-card-content>
+  } @else {
+    <mat-card-content class="equipment-card__empty">Select an item in the schematic to view its details.</mat-card-content>
+  }
+</mat-card>

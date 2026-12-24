@@ -1,0 +1,48 @@
+:host {
+  display: inline-block;
+  width: 132px;
+  height: 58px;
+}
+
+.instrument-symbol {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: pointer;
+  outline: none;
+}
+
+.instrument-symbol__connector {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 2;
+}
+
+.instrument-symbol__bubble {
+  fill: #fff;
+  stroke: #475569;
+  stroke-width: 2;
+}
+
+.instrument-symbol:focus-visible .instrument-symbol__bubble,
+.instrument-symbol--selected .instrument-symbol__bubble {
+  stroke: #2563eb;
+  stroke-width: 3;
+}
+
+.instrument-symbol__kind,
+.instrument-symbol__tag,
+.instrument-symbol__reading {
+  fill: #0f172a;
+  font-family: sans-serif;
+}
+
+.instrument-symbol__kind {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.instrument-symbol__tag,
+.instrument-symbol__reading {
+  font-size: 8px;
+}

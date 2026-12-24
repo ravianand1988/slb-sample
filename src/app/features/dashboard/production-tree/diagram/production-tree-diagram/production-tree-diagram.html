@@ -1,0 +1,16 @@
+<section class="production-tree" [attr.aria-label]="diagram().title">
+  <h2 class="production-tree__title">{{ diagram().title }}</h2>
+
+  <div class="production-tree__viewport">
+    <svg
+      class="production-tree__svg"
+      [attr.viewBox]="viewBox()"
+      role="img"
+      [attr.aria-label]="diagram().title + ' diagram'"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <title>{{ diagram().title }}</title>
+      <desc>Production tree schematic canvas.</desc>
+    </svg>
+  </div>
+</section>

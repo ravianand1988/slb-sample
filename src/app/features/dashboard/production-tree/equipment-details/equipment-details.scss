@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.equipment-card {
+  min-width: 240px;
+}
+
+dl {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dt {
+  color: #475569;
+}
+
+dd {
+  margin: 0;
+  text-align: right;
+}
+
+.equipment-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.equipment-card__note,
+.equipment-card__empty {
+  color: #475569;
+}

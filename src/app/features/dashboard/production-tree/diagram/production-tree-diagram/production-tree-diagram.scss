@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.production-tree {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.production-tree__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.production-tree__viewport {
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.production-tree__svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  height: auto;
+  background: #f8fafc;
+}

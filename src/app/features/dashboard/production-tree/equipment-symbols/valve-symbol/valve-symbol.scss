@@ -1,0 +1,55 @@
+:host {
+  display: inline-block;
+  width: 110px;
+  height: 68px;
+}
+
+.valve-symbol {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: pointer;
+  outline: none;
+}
+
+.valve-symbol:focus-visible .valve-symbol__body,
+.valve-symbol--selected .valve-symbol__body {
+  stroke: #0f172a;
+  stroke-width: 3;
+}
+
+.valve-symbol__pipe,
+.valve-symbol__stem {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 3;
+}
+
+.valve-symbol__body {
+  fill: #f8fafc;
+  stroke: #475569;
+  stroke-width: 2;
+}
+
+.valve-symbol--open .valve-symbol__body {
+  fill: #22c55e;
+}
+
+.valve-symbol--closed .valve-symbol__body {
+  fill: #ef4444;
+}
+
+.valve-symbol--fault .valve-symbol__body {
+  fill: #f59e0b;
+}
+
+.valve-symbol__actuator {
+  fill: #cbd5e1;
+  stroke: #475569;
+  stroke-width: 1.5;
+}
+
+.valve-symbol__tag {
+  fill: #0f172a;
+  font: 600 10px sans-serif;
+}
