@@ -54,4 +54,4 @@ The dashboard currently uses `ProductionTreeService` for diagram, selection, and
 
 ## Current mock implementation
 
-`data/production-tree.mock.ts` contains an illustrative slice of the schematic with simulated readings. Those readings are not validated against an equipment system. A complete layout and validated readings require an authoritative schematic and measurement source.
+`data/production-tree.mock.ts` is the dashboard's illustrative fixture, with simulated production, annulus, chemical injection, and flowline branches. Its equipment arrangement, setpoints, and readings are examples for UI development only. Readings are marked uncertain, and the dashboard title identifies the data as simulated. No authoritative layout or validated production reading source is available for this sample, so the fixture remains in use until one is provided.

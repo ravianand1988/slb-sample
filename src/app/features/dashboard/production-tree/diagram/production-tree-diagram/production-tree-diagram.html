@@ -1,10 +1,30 @@
 <section class="production-tree" [attr.aria-label]="diagram().title">
   <div class="production-tree__header">
     <h2 class="production-tree__title">{{ diagram().title }}</h2>
-    <div class="production-tree__toolbar" role="group" aria-label="Diagram zoom controls">
-      <button mat-stroked-button type="button" aria-label="Zoom out" (click)="zoomOut()">−</button>
-      <span class="production-tree__zoom" aria-live="polite">{{ zoomLabel() }}</span>
-      <button mat-stroked-button type="button" aria-label="Zoom in" (click)="zoomIn()">+</button>
+    <div
+      class="production-tree__toolbar"
+      role="group"
+      aria-label="Diagram zoom controls"
+    >
+      <button
+        mat-stroked-button
+        type="button"
+        aria-label="Zoom out"
+        (click)="zoomOut()"
+      >
+        −
+      </button>
+      <span class="production-tree__zoom" aria-live="polite">{{
+        zoomLabel()
+      }}</span>
+      <button
+        mat-stroked-button
+        type="button"
+        aria-label="Zoom in"
+        (click)="zoomIn()"
+      >
+        +
+      </button>
       <button mat-button type="button" (click)="resetViewport()">Reset</button>
     </div>
   </div>
@@ -46,7 +66,9 @@
             [attr.cy]="junction.position.y"
             r="5"
           >
-            @if (junction.label) { <title>{{ junction.label }}</title> }
+            @if (junction.label) {
+              <title>{{ junction.label }}</title>
+            }
           </circle>
         }
         @for (equipment of diagram().equipment; track equipment.id) {

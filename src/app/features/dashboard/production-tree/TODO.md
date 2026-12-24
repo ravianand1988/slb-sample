@@ -13,4 +13,5 @@
 ## Follow-up
 
 - [x] Add shared diagram junctions and free pipe endpoints so connections can branch without attaching directly to equipment.
-- [ ] Replace the illustrative data with the full production-tree layout and validated readings when an authoritative schematic and measurement source are available.
+- [x] Expand the demo into a clearly labeled illustrative production-tree layout with simulated readings.
+- [x] Use the expanded illustrative dataset as the dashboard fixture because no authoritative layout or validated production readings are available.
