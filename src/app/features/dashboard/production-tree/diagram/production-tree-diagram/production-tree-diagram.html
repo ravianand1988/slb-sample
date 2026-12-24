@@ -5,7 +5,7 @@
     <svg
       class="production-tree__svg"
       [attr.viewBox]="viewBox()"
-      role="img"
+      role="group"
       [attr.aria-label]="diagram().title + ' diagram'"
       preserveAspectRatio="xMidYMid meet"
     >
@@ -22,13 +22,29 @@
           </path>
         }
       </g>
-      @for (equipment of processEquipment(); track equipment.id) {
-        @if (equipment.kind === 'process-equipment') {
-          <g
-            app-process-equipment-symbol
-            [equipment]="equipment"
-            [attr.transform]="equipmentTransform(equipment)"
-          ></g>
+      @for (equipment of diagram().equipment; track equipment.id) {
+        @switch (equipment.kind) {
+          @case ('process-equipment') {
+            <g
+              app-process-equipment-symbol
+              [equipment]="equipment"
+              [attr.transform]="equipmentTransform(equipment, 56, 48)"
+            ></g>
+          }
+          @case ('valve') {
+            <g
+              app-valve-symbol
+              [valve]="equipment"
+              [attr.transform]="equipmentTransform(equipment, 110, 68)"
+            ></g>
+          }
+          @case ('instrument') {
+            <g
+              app-instrument-symbol
+              [instrument]="equipment"
+              [attr.transform]="equipmentTransform(equipment, 132, 58)"
+            ></g>
+          }
         }
       }
     </svg>

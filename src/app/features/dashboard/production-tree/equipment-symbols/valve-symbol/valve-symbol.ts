@@ -2,9 +2,21 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import type { EquipmentId, ValveEquipment } from '../../models';
 
 @Component({
-  selector: 'app-valve-symbol',
+  selector: 'g[app-valve-symbol]',
   templateUrl: './valve-symbol.html',
   styleUrl: './valve-symbol.scss',
+  host: {
+    '[attr.role]': '"button"',
+    '[attr.tabindex]': '0',
+    '[attr.aria-label]': 'valve().tag + ", " + stateLabel() + " valve"',
+    '[class.valve-symbol--selected]': 'selected()',
+    '[class.valve-symbol--open]': 'valve().state === "open"',
+    '[class.valve-symbol--closed]': 'valve().state === "closed"',
+    '[class.valve-symbol--fault]': 'valve().state === "fault"',
+    '(click)': 'select()',
+    '(keydown.enter)': 'select()',
+    '(keydown.space)': '$event.preventDefault(); select()',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ValveSymbol {

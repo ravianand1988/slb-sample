@@ -2,9 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import type { EquipmentId, InstrumentEquipment } from '../../models';
 
 @Component({
-  selector: 'app-instrument-symbol',
+  selector: 'g[app-instrument-symbol]',
   templateUrl: './instrument-symbol.html',
   styleUrl: './instrument-symbol.scss',
+  host: {
+    '[attr.role]': '"button"',
+    '[attr.tabindex]': '0',
+    '[attr.aria-label]': 'instrument().tag + ", " + readingText()',
+    '[class.instrument-symbol--selected]': 'selected()',
+    '(click)': 'select()',
+    '(keydown.enter)': 'select()',
+    '(keydown.space)': '$event.preventDefault(); select()',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InstrumentSymbol {

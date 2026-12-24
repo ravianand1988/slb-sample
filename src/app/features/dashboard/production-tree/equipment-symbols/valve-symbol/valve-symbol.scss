@@ -1,19 +1,10 @@
 :host {
-  display: inline-block;
-  width: 110px;
-  height: 68px;
-}
-
-.valve-symbol {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
   cursor: pointer;
   outline: none;
 }
 
-.valve-symbol:focus-visible .valve-symbol__body,
-.valve-symbol--selected .valve-symbol__body {
+:host(:focus-visible) .valve-symbol__body,
+:host(.valve-symbol--selected) .valve-symbol__body {
   stroke: #0f172a;
   stroke-width: 3;
 }

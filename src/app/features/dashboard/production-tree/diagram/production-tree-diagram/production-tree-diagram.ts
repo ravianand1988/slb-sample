@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { InstrumentSymbol } from '../../equipment-symbols/instrument-symbol/instrument-symbol';
 import { ProcessEquipmentSymbol } from '../../equipment-symbols/process-equipment-symbol/process-equipment-symbol';
+import { ValveSymbol } from '../../equipment-symbols/valve-symbol/valve-symbol';
 import type {
   DiagramPoint,
   EquipmentPort,
@@ -19,7 +21,7 @@ interface RenderedConnection {
   selector: 'app-production-tree-diagram',
   templateUrl: './production-tree-diagram.html',
   styleUrl: './production-tree-diagram.scss',
-  imports: [ProcessEquipmentSymbol],
+  imports: [InstrumentSymbol, ProcessEquipmentSymbol, ValveSymbol],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductionTreeDiagramView {
@@ -56,14 +58,15 @@ export class ProductionTreeDiagramView {
     });
   });
 
-  readonly processEquipment = computed(() =>
-    this.diagram().equipment.filter((item) => item.kind === 'process-equipment'),
-  );
-
-  equipmentTransform(equipment: ProductionTreeEquipment): string {
-    const scaleX = equipment.size.width / 56;
-    const scaleY = equipment.size.height / 48;
-    return `translate(${equipment.position.x - equipment.size.width / 2} ${equipment.position.y - equipment.size.height / 2}) scale(${scaleX} ${scaleY})`;
+  equipmentTransform(
+    equipment: ProductionTreeEquipment,
+    symbolWidth: number,
+    symbolHeight: number,
+  ): string {
+    const scaleX = equipment.size.width / symbolWidth;
+    const scaleY = equipment.size.height / symbolHeight;
+    const { x, y } = equipment.position;
+    return `translate(${x} ${y}) rotate(${equipment.rotation ?? 0}) scale(${scaleX} ${scaleY}) translate(${-symbolWidth / 2} ${-symbolHeight / 2})`;
   }
 
   private getPortPosition(equipment: ProductionTreeEquipment, port: EquipmentPort): DiagramPoint {
