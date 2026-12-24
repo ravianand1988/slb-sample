@@ -1,7 +1,7 @@
 <svg width="110" height="68" viewBox="0 0 110 68" aria-hidden="true">
   <title>{{ valve().tag }} — {{ stateLabel() }}</title>
   <path class="valve-symbol__pipe" d="M4 35h102" />
-  <path class="valve-symbol__body" d="M36 17 55 35 36 53zM74 17 55 35 74 53z" />
+  <path class="valve-symbol__body" [attr.d]="bodyPath()" />
   <path class="valve-symbol__stem" d="M55 17V7" />
   <path class="valve-symbol__actuator" d="M45 7h20l-4-5H49z" />
   <text class="valve-symbol__tag" x="55" y="66" text-anchor="middle">

@@ -3,12 +3,6 @@
   outline: none;
 }
 
-:host(:focus-visible) .valve-symbol__body,
-:host(.valve-symbol--selected) .valve-symbol__body {
-  stroke: #176b63;
-  stroke-width: 3;
-}
-
 .valve-symbol__pipe,
 .valve-symbol__stem {
   fill: none;
@@ -20,18 +14,27 @@
   fill: #f8faf9;
   stroke: #52615b;
   stroke-width: 2;
+  transition: fill 160ms ease, stroke 160ms ease;
 }
 
 .valve-symbol--open .valve-symbol__body {
-  fill: #9dcbb5;
+  fill: #8fc4a9;
+  stroke: #28684d;
 }
 
 .valve-symbol--closed .valve-symbol__body {
-  fill: #d9948a;
+  fill: #d9877c;
+  stroke: #963f36;
 }
 
 .valve-symbol--fault .valve-symbol__body {
   fill: #e3b75b;
+}
+
+:host(:focus-visible) .valve-symbol__body,
+:host(.valve-symbol--selected) .valve-symbol__body {
+  stroke: #176b63;
+  stroke-width: 4;
 }
 
 .valve-symbol__actuator {
@@ -43,4 +46,10 @@
 .valve-symbol__tag {
   fill: #1c2925;
   font: 600 10px sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valve-symbol__body {
+    transition: none;
+  }
 }

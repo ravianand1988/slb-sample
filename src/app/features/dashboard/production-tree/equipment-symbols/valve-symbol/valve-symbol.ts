@@ -26,6 +26,11 @@ export class ValveSymbol {
   readonly equipmentSelected = output<EquipmentId>();
 
   readonly stateLabel = computed(() => this.valve().state.replaceAll('-', ' '));
+  readonly bodyPath = computed(() =>
+    this.valve().state === 'open'
+      ? 'M36 17 51 35 36 53zM74 17 59 35 74 53z'
+      : 'M36 17 55 35 36 53zM74 17 55 35 74 53z',
+  );
 
   select(): void {
     this.equipmentSelected.emit(this.valve().id);
