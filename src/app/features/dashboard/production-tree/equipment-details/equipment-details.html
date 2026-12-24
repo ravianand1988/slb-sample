@@ -1,15 +1,35 @@
-<mat-card class="equipment-card">
+<mat-card class="equipment-card" appearance="outlined">
   @if (equipment(); as item) {
-    <mat-card-header>
-      <mat-card-title>{{ item.tag }}</mat-card-title>
-      <mat-card-subtitle>{{ item.name }}</mat-card-subtitle>
-    </mat-card-header>
+    <div class="equipment-card__heading">
+      <span class="equipment-card__symbol" aria-hidden="true">
+        @switch (item.kind) {
+          @case ('valve') { <span class="equipment-card__valve-icon">◆</span> }
+          @case ('instrument') { <span class="equipment-card__instrument-icon">I</span> }
+          @case ('process-equipment') { <span class="equipment-card__process-icon">▣</span> }
+        }
+      </span>
+      <div class="equipment-card__heading-copy">
+        <span class="equipment-card__kind">
+          @switch (item.kind) {
+            @case ('valve') { Valve }
+            @case ('instrument') { Instrument }
+            @case ('process-equipment') { Process equipment }
+          }
+        </span>
+        <h2 class="equipment-card__tag">{{ item.tag }}</h2>
+      </div>
+    </div>
 
-    <mat-card-content>
+    <mat-card-content class="equipment-card__content">
+      <p class="equipment-card__name">{{ item.name }}</p>
+
       @if (item.kind === 'valve') {
+        <div class="equipment-card__state" [attr.data-state]="item.state">
+          <span>Valve state</span>
+          <strong>{{ item.state }}</strong>
+        </div>
         <dl>
-          <div><dt>Type</dt><dd>{{ item.valveKind }}</dd></div>
-          <div><dt>State</dt><dd>{{ item.state }}</dd></div>
+          <div><dt>Valve type</dt><dd>{{ item.valveKind }}</dd></div>
           @if (item.currentPressure; as pressure) {
             <div><dt>Current pressure</dt><dd>{{ pressure.value }} {{ pressure.unit }}</dd></div>
           }
@@ -23,37 +43,45 @@
 
         @if (item.isControllable) {
           <div class="equipment-card__actions">
-            <button mat-flat-button type="button" (click)="requestCommand('open')">Open</button>
+            <button mat-flat-button type="button" (click)="requestCommand('open')">Open valve</button>
             <button mat-stroked-button type="button" (click)="requestCommand('close')">Close</button>
           </div>
+          <p class="equipment-card__simulator-note">Commands update this local demo only.</p>
         } @else {
           <p class="equipment-card__note">This valve is read-only.</p>
         }
       } @else if (item.kind === 'instrument') {
+        <div class="equipment-card__reading">
+          <span>Latest reading</span>
+          @if (item.reading; as reading) {
+            <strong>{{ reading.value }} <small>{{ reading.unit }}</small></strong>
+            <span class="equipment-card__quality">Quality: {{ reading.quality ?? 'not reported' }}</span>
+          } @else {
+            <strong class="equipment-card__no-reading">No reading available</strong>
+          }
+        </div>
         <dl>
-          <div><dt>Instrument</dt><dd>{{ item.instrumentKind }}</dd></div>
-          <div>
-            <dt>Reading</dt>
-            <dd>
-              @if (item.reading; as reading) {
-                {{ reading.value }} {{ reading.unit }}
-                @if (reading.quality) { <span>({{ reading.quality }})</span> }
-              } @else {
-                No reading available
-              }
-            </dd>
-          </div>
+          <div><dt>Instrument type</dt><dd>{{ item.instrumentKind }}</dd></div>
+          @if (item.range; as range) {
+            <div><dt>Range</dt><dd>{{ range.min.value }}–{{ range.max.value }} {{ range.min.unit }}</dd></div>
+          }
         </dl>
       } @else {
         <dl>
           <div><dt>Equipment type</dt><dd>{{ item.equipmentKind }}</dd></div>
-          @if (item.status) { <div><dt>Status</dt><dd>{{ item.status }}</dd></div> }
+          @if (item.status) {
+            <div><dt>Status</dt><dd>{{ item.status }}</dd></div>
+          }
         </dl>
       }
 
-      @if (item.description) { <p>{{ item.description }}</p> }
+      @if (item.description) { <p class="equipment-card__description">{{ item.description }}</p> }
     </mat-card-content>
   } @else {
-    <mat-card-content class="equipment-card__empty">Select an item in the schematic to view its details.</mat-card-content>
+    <div class="equipment-card__empty">
+      <span class="equipment-card__empty-mark" aria-hidden="true">⌖</span>
+      <h2>Select equipment</h2>
+      <p>Choose a symbol in the schematic to inspect its state and readings.</p>
+    </div>
   }
 </mat-card>

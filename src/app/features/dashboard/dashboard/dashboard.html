@@ -1,4 +1,20 @@
 <main class="dashboard">
+  <header class="dashboard__heading">
+    <div>
+      <h1 class="dashboard__title">Production tree</h1>
+      <p class="dashboard__subtitle">Wellhead and flowline schematic</p>
+    </div>
+    <span class="dashboard__data-status">
+      <span aria-hidden="true"></span>
+      Simulated data
+    </span>
+  </header>
+
+  <div class="dashboard__notice" role="note">
+    <span class="dashboard__notice-mark" aria-hidden="true">i</span>
+    <p><strong>Illustrative dataset.</strong> Equipment, states, and readings are simulated; no live field data is connected.</p>
+  </div>
+
   <div class="dashboard__content">
     <app-production-tree-diagram
       [diagram]="diagram()"

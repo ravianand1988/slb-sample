@@ -5,26 +5,26 @@
 
 .instrument-symbol__connector {
   fill: none;
-  stroke: #64748b;
+  stroke: #52615b;
   stroke-width: 2;
 }
 
 .instrument-symbol__bubble {
   fill: #fff;
-  stroke: #475569;
+  stroke: #52615b;
   stroke-width: 2;
 }
 
 :host(:focus-visible) .instrument-symbol__bubble,
 :host(.instrument-symbol--selected) .instrument-symbol__bubble {
-  stroke: #2563eb;
+  stroke: #176b63;
   stroke-width: 3;
 }
 
 .instrument-symbol__kind,
 .instrument-symbol__tag,
 .instrument-symbol__reading {
-  fill: #0f172a;
+  fill: #1c2925;
   font-family: sans-serif;
 }
 

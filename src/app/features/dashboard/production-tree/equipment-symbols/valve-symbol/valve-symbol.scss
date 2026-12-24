@@ -5,42 +5,42 @@
 
 :host(:focus-visible) .valve-symbol__body,
 :host(.valve-symbol--selected) .valve-symbol__body {
-  stroke: #0f172a;
+  stroke: #176b63;
   stroke-width: 3;
 }
 
 .valve-symbol__pipe,
 .valve-symbol__stem {
   fill: none;
-  stroke: #475569;
+  stroke: #52615b;
   stroke-width: 3;
 }
 
 .valve-symbol__body {
-  fill: #f8fafc;
-  stroke: #475569;
+  fill: #f8faf9;
+  stroke: #52615b;
   stroke-width: 2;
 }
 
 .valve-symbol--open .valve-symbol__body {
-  fill: #22c55e;
+  fill: #9dcbb5;
 }
 
 .valve-symbol--closed .valve-symbol__body {
-  fill: #ef4444;
+  fill: #d9948a;
 }
 
 .valve-symbol--fault .valve-symbol__body {
-  fill: #f59e0b;
+  fill: #e3b75b;
 }
 
 .valve-symbol__actuator {
-  fill: #cbd5e1;
-  stroke: #475569;
+  fill: #cbd6cf;
+  stroke: #52615b;
   stroke-width: 1.5;
 }
 
 .valve-symbol__tag {
-  fill: #0f172a;
+  fill: #1c2925;
   font: 600 10px sans-serif;
 }

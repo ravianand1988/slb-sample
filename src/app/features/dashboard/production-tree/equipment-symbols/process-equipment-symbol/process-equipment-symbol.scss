@@ -9,45 +9,45 @@
 :host .process-symbol__main-pipe,
 :host .process-symbol__branch {
   fill: none;
-  stroke: #64748b;
+  stroke: #52615b;
   stroke-width: 2;
 }
 
 :host .process-symbol__body {
-  fill: #dbeafe;
-  stroke: #1d4ed8;
+  fill: #dcebe6;
+  stroke: #176b63;
   stroke-width: 1.5;
 }
 
 :host .process-symbol__detail {
   fill: none;
-  stroke: #1d4ed8;
+  stroke: #176b63;
   stroke-width: 1;
 }
 
 :host .process-symbol__base {
-  fill: #94a3b8;
-  stroke: #475569;
+  fill: #a9b5ae;
+  stroke: #52615b;
   stroke-width: 1;
 }
 
 :host .process-symbol__tag {
-  fill: #0f172a;
+  fill: #1c2925;
   font: 600 6px sans-serif;
 }
 
 :host(.process-symbol--selected) .process-symbol__body,
 :host(:focus-visible) .process-symbol__body {
-  stroke: #0f172a;
+  stroke: #103f39;
   stroke-width: 3;
 }
 
 :host(.process-symbol--warning) .process-symbol__body {
-  fill: #fef3c7;
-  stroke: #d97706;
+  fill: #fff0cd;
+  stroke: #b87916;
 }
 
 :host(.process-symbol--fault) .process-symbol__body {
-  fill: #fee2e2;
-  stroke: #dc2626;
+  fill: #f8ded9;
+  stroke: #a84036;
 }
