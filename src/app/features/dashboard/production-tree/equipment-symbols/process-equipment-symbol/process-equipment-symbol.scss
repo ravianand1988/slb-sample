@@ -1,0 +1,53 @@
+:host {
+  display: block;
+  width: 56px;
+  height: 48px;
+  cursor: pointer;
+  outline: none;
+}
+
+:host .process-symbol__main-pipe,
+:host .process-symbol__branch {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 2;
+}
+
+:host .process-symbol__body {
+  fill: #dbeafe;
+  stroke: #1d4ed8;
+  stroke-width: 1.5;
+}
+
+:host .process-symbol__detail {
+  fill: none;
+  stroke: #1d4ed8;
+  stroke-width: 1;
+}
+
+:host .process-symbol__base {
+  fill: #94a3b8;
+  stroke: #475569;
+  stroke-width: 1;
+}
+
+:host .process-symbol__tag {
+  fill: #0f172a;
+  font: 600 6px sans-serif;
+}
+
+:host(.process-symbol--selected) .process-symbol__body,
+:host(:focus-visible) .process-symbol__body {
+  stroke: #0f172a;
+  stroke-width: 3;
+}
+
+:host(.process-symbol--warning) .process-symbol__body {
+  fill: #fef3c7;
+  stroke: #d97706;
+}
+
+:host(.process-symbol--fault) .process-symbol__body {
+  fill: #fee2e2;
+  stroke: #dc2626;
+}

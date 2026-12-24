@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ProcessEquipmentSymbol } from '../../equipment-symbols/process-equipment-symbol/process-equipment-symbol';
 import type {
   DiagramPoint,
   EquipmentPort,
@@ -18,6 +19,7 @@ interface RenderedConnection {
   selector: 'app-production-tree-diagram',
   templateUrl: './production-tree-diagram.html',
   styleUrl: './production-tree-diagram.scss',
+  imports: [ProcessEquipmentSymbol],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductionTreeDiagramView {
@@ -53,6 +55,16 @@ export class ProductionTreeDiagramView {
       }];
     });
   });
+
+  readonly processEquipment = computed(() =>
+    this.diagram().equipment.filter((item) => item.kind === 'process-equipment'),
+  );
+
+  equipmentTransform(equipment: ProductionTreeEquipment): string {
+    const scaleX = equipment.size.width / 56;
+    const scaleY = equipment.size.height / 48;
+    return `translate(${equipment.position.x - equipment.size.width / 2} ${equipment.position.y - equipment.size.height / 2}) scale(${scaleX} ${scaleY})`;
+  }
 
   private getPortPosition(equipment: ProductionTreeEquipment, port: EquipmentPort): DiagramPoint {
     const halfWidth = equipment.size.width / 2;

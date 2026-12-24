@@ -4,7 +4,7 @@
 
 - [x] Create a production-tree SVG diagram component that accepts `ProductionTreeDiagram` data.
 - [x] Draw pipeline connections from equipment ports and optional bend points, rendering lines behind symbols.
-- [ ] Add a process-equipment symbol for the production tree.
+- [x] Add a process-equipment symbol for the production tree.
 - [ ] Render valve and instrument symbols from the typed equipment collection.
 - [ ] Wire symbol selection to `ProductionTreeService` and show the selected item in `EquipmentDetails`.
 - [ ] Wire the details panel's valve commands to `ProductionTreeService.executeCommand` and reflect updated states in the diagram.

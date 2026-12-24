@@ -22,6 +22,15 @@
           </path>
         }
       </g>
+      @for (equipment of processEquipment(); track equipment.id) {
+        @if (equipment.kind === 'process-equipment') {
+          <g
+            app-process-equipment-symbol
+            [equipment]="equipment"
+            [attr.transform]="equipmentTransform(equipment)"
+          ></g>
+        }
+      }
     </svg>
   </div>
 </section>

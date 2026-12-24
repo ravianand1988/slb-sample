@@ -39,6 +39,7 @@ This keeps layout decisions in diagram data and makes line attachment predictabl
 
 - `equipment-symbols/valve-symbol/` renders an accessible, selectable valve glyph.
 - `equipment-symbols/instrument-symbol/` renders a selectable instrument bubble and reading.
+- `equipment-symbols/process-equipment-symbol/` renders the production tree as an accessible, selectable process symbol.
 - `equipment-details/` renders details for any equipment model and emits valve command requests. It uses Angular Material cards and buttons for the panel UI.
 - `diagram/production-tree-diagram/` provides the SVG canvas, takes a `ProductionTreeDiagram` input, resolves equipment ports, and draws routed pipeline connections.
 
