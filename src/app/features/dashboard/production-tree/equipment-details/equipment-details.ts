@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import type { EquipmentCommandRequest, ProductionTreeEquipment } from '../models';
 
 @Component({
   selector: 'app-equipment-details',
-  imports: [MatButtonModule, MatCardModule],
+  imports: [MatCardModule, MatSlideToggleModule],
   templateUrl: './equipment-details.html',
   styleUrl: './equipment-details.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

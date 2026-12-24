@@ -43,10 +43,17 @@
 
         @if (item.isControllable) {
           <div class="equipment-card__actions">
-            <button mat-flat-button type="button" (click)="requestCommand('open')">Open valve</button>
-            <button mat-stroked-button type="button" (click)="requestCommand('close')">Close</button>
+            <mat-slide-toggle
+              class="equipment-card__toggle"
+              [checked]="item.state === 'open'"
+              [attr.aria-label]="item.tag + ' valve'"
+              (change)="requestCommand($event.checked ? 'open' : 'close')"
+            >
+              Valve open
+            </mat-slide-toggle>
+            <span class="equipment-card__toggle-state" [attr.data-state]="item.state">{{ item.state }}</span>
           </div>
-          <p class="equipment-card__simulator-note">Commands update this local demo only.</p>
+          <p class="equipment-card__simulator-note">Activate to {{ item.state === 'open' ? 'close' : 'open' }} the valve. This updates the local demo only.</p>
         } @else {
           <p class="equipment-card__note">This valve is read-only.</p>
         }

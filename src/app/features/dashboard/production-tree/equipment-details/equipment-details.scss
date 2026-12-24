@@ -165,25 +165,37 @@ dd {
 }
 
 .equipment-card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-top: 1.1rem;
 }
 
-.equipment-card__actions button {
+.equipment-card__toggle {
   min-width: 0;
+}
+
+.equipment-card__toggle-state {
+  flex: 0 0 auto;
+  color: #65736d;
   font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
 }
 
-.equipment-card__actions button:first-child {
-  --mdc-filled-button-container-color: #176b63;
-  --mdc-filled-button-label-text-color: #fff;
+.equipment-card__toggle-state[data-state='open'] {
+  color: #245d49;
 }
 
-.equipment-card__actions button:nth-child(2) {
-  --mdc-outlined-button-outline-color: #aab9b1;
-  --mdc-outlined-button-label-text-color: #30413a;
+.equipment-card__toggle-state[data-state='closed'],
+.equipment-card__toggle-state[data-state='fault'] {
+  color: #8d3931;
+}
+
+.equipment-card__toggle-state[data-state='in-transition'],
+.equipment-card__toggle-state[data-state='unknown'] {
+  color: #775116;
 }
 
 .equipment-card__note,
