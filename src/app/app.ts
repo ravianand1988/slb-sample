@@ -9,7 +9,7 @@ import { componentRoutes } from './app.routes';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('slb-sample');
+  protected readonly title = signal('slb OneSubsea - sample');
   protected readonly navItems = componentRoutes.map(({ path, title }) => ({
     path,
     title,
