@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)],
     })
       .compileComponents();
   });
@@ -15,10 +18,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the application shell and dashboard navigation', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, slb-sample');
+    expect(compiled.querySelector('.brand')?.getAttribute('aria-label')).toBe('SLB OneSubsea dashboard');
+    expect(compiled.querySelector('nav[aria-label="Primary navigation"]')?.textContent).toContain('Dashboard');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 });
