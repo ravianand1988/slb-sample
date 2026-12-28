@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Edit(.env*)",
+      "Edit(**/.env*)",
+      "Read(.aws/**)",
+      "Edit(.aws/**)",
+      "Read(.codex/**)",
+      "Edit(.codex/**)",
+      "Read(.agents/**)",
+      "Edit(.agents/**)",
+      "Edit(node_modules/**)",
+      "Edit(dist/**)",
+      "Edit(.angular/cache/**)",
+      "Edit(coverage/**)",
+      "Edit(test-results/**)",
+      "Edit(playwright-report/**)",
+      "Edit(angular.json)",
+      "Edit(package.json)",
+      "Edit(package-lock.json)",
+      "Edit(tsconfig.json)",
+      "Edit(tsconfig.app.json)",
+      "Edit(tsconfig.spec.json)",
+      "Edit(.github/workflows/release.yml)",
+      "Edit(.claude/settings.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/protect-paths.mjs"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/check-format.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

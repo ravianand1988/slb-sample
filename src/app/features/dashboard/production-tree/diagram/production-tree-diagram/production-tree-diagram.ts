@@ -22,13 +22,6 @@ import type {
   ProductionTreeEquipment,
 } from '../../models';
 
-interface RenderedConnection {
-  id: string;
-  path: string;
-  color: string;
-  label: string;
-}
-
 interface PanStart {
   pointerId: number;
   clientX: number;
@@ -41,7 +34,12 @@ interface PanStart {
   selector: 'app-production-tree-diagram',
   templateUrl: './production-tree-diagram.html',
   styleUrl: './production-tree-diagram.scss',
-  imports: [InstrumentSymbol, MatButtonModule, ProcessEquipmentSymbol, ValveSymbol],
+  imports: [
+    InstrumentSymbol,
+    MatButtonModule,
+    ProcessEquipmentSymbol,
+    ValveSymbol,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductionTreeDiagramView {
@@ -63,32 +61,44 @@ export class ProductionTreeDiagramView {
     return `translate(${panX} ${panY}) scale(${zoom})`;
   });
 
-  readonly zoomLabel = computed(() => `${Math.round(this.viewport().zoom * 100)}%`);
+  readonly zoomLabel = computed(
+    () => `${Math.round(this.viewport().zoom * 100)}%`,
+  );
 
   readonly renderedConnections = computed(() => {
     const diagram = this.diagram();
-    const equipmentById = new Map(diagram.equipment.map((item) => [item.id, item]));
-    const junctionsById = new Map((diagram.junctions ?? []).map((item) => [item.id, item]));
+    const equipmentById = new Map(
+      diagram.equipment.map((item) => [item.id, item]),
+    );
+    const junctionsById = new Map(
+      (diagram.junctions ?? []).map((item) => [item.id, item]),
+    );
 
     return diagram.connections.flatMap((connection) => {
-      const from = this.getEndpointPosition(connection.from, equipmentById, junctionsById);
-      const to = this.getEndpointPosition(connection.to, equipmentById, junctionsById);
+      const from = this.getEndpointPosition(
+        connection.from,
+        equipmentById,
+        junctionsById,
+      );
+      const to = this.getEndpointPosition(
+        connection.to,
+        equipmentById,
+        junctionsById,
+      );
       if (!from || !to) {
         return [];
       }
 
-      const points = [
-        from,
-        ...(connection.points ?? []),
-        to,
-      ];
+      const points = [from, ...(connection.points ?? []), to];
 
-      return [{
-        id: connection.id,
-        path: this.toPath(points),
-        color: connection.color ?? this.getMediumColor(connection.medium),
-        label: connection.label ?? connection.medium ?? 'Pipeline connection',
-      }];
+      return [
+        {
+          id: connection.id,
+          path: this.toPath(points),
+          color: connection.color ?? this.getMediumColor(connection.medium),
+          label: connection.label ?? connection.medium ?? 'Pipeline connection',
+        },
+      ];
     });
   });
 
@@ -173,8 +183,12 @@ export class ProductionTreeDiagramView {
     const { width, height } = this.diagram().coordinateSpace;
     this.viewportChanged.emit({
       ...this.viewport(),
-      panX: this.panStart.panX + ((event.clientX - this.panStart.clientX) / bounds.width) * width,
-      panY: this.panStart.panY + ((event.clientY - this.panStart.clientY) / bounds.height) * height,
+      panX:
+        this.panStart.panX +
+        ((event.clientX - this.panStart.clientX) / bounds.width) * width,
+      panY:
+        this.panStart.panY +
+        ((event.clientY - this.panStart.clientY) / bounds.height) * height,
     });
   }
 
@@ -210,11 +224,16 @@ export class ProductionTreeDiagramView {
   private isEquipmentTarget(target: EventTarget | null): boolean {
     return (
       target instanceof Element &&
-      target.closest('[app-process-equipment-symbol], [app-valve-symbol], [app-instrument-symbol]') !== null
+      target.closest(
+        '[app-process-equipment-symbol], [app-valve-symbol], [app-instrument-symbol]',
+      ) !== null
     );
   }
 
-  private getPortPosition(equipment: ProductionTreeEquipment, port: EquipmentPort): DiagramPoint {
+  private getPortPosition(
+    equipment: ProductionTreeEquipment,
+    port: EquipmentPort,
+  ): DiagramPoint {
     const halfWidth = equipment.size.width / 2;
     const halfHeight = equipment.size.height / 2;
     const localPoint: DiagramPoint = {

@@ -1,4 +1,6 @@
+import type { WritableSignal } from '@angular/core';
 import { PRODUCTION_TREE_MOCK } from '../data/production-tree.mock';
+import type { ProductionTreeDiagram, ValveEquipment } from '../models';
 import { ProductionTreeService } from './production-tree.service';
 
 describe('ProductionTreeService', () => {
@@ -97,6 +99,28 @@ describe('ProductionTreeService', () => {
     expect(service.getEquipment('pmv-1')).toMatchObject({
       kind: 'valve',
       state: 'open',
+    });
+  });
+
+  it('resets a faulted controllable valve to unknown', () => {
+    const internalState = service as unknown as {
+      diagramState: WritableSignal<ProductionTreeDiagram>;
+    };
+    internalState.diagramState.update((diagram) => ({
+      ...diagram,
+      equipment: diagram.equipment.map((item) =>
+        item.id === 'pmv-1' && item.kind === 'valve'
+          ? ({ ...item, state: 'fault' } satisfies ValveEquipment)
+          : item,
+      ),
+    }));
+
+    expect(
+      service.executeCommand({ equipmentId: 'pmv-1', command: 'reset' }),
+    ).toBe(true);
+    expect(service.getEquipment('pmv-1')).toMatchObject({
+      kind: 'valve',
+      state: 'unknown',
     });
   });
 

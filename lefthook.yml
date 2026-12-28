@@ -1,0 +1,27 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      glob:
+        - '**/*.ts'
+        - '**/*.html'
+        - 'eslint.config.mjs'
+        - '.claude/hooks/**/*.mjs'
+      run: npm run lint -- {staged_files}
+    prettier:
+      glob: '**/*.{ts,html,mjs,json,md,scss,yml,yaml}'
+      run: npx prettier --check {staged_files}
+    gitleaks:
+      run: gitleaks git --staged --no-banner
+
+pre-push:
+  parallel: true
+  commands:
+    unit-tests:
+      run: npm run test:unit
+    typecheck:
+      run: npm run typecheck
+    production-build:
+      run: npm run build
