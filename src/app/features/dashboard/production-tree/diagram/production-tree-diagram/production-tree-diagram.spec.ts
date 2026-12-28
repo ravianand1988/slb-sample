@@ -78,6 +78,54 @@ describe('ProductionTreeDiagramView', () => {
     );
   });
 
+  it('uses fallback color and label when a connection has no medium', () => {
+    fixture.componentRef.setInput('diagram', {
+      ...PRODUCTION_TREE_MOCK,
+      junctions: undefined,
+      connections: [
+        {
+          id: 'plain-connection',
+          from: { point: { x: 10, y: 20 } },
+          to: { point: { x: 30, y: 40 } },
+        },
+        {
+          id: 'missing-junction',
+          from: { junctionId: 'not-present' },
+          to: { point: { x: 30, y: 40 } },
+        },
+      ],
+    });
+
+    expect(component.renderedConnections()).toEqual([
+      {
+        id: 'plain-connection',
+        path: 'M 10 20 L 30 40',
+        color: '#475569',
+        label: 'Pipeline connection',
+      },
+    ]);
+  });
+
+  it.each([
+    ['injection', '#2563eb'],
+    ['electrical', '#ca8a04'],
+    ['unknown', '#475569'],
+  ] as const)('uses the %s connection color', (medium, color) => {
+    fixture.componentRef.setInput('diagram', {
+      ...PRODUCTION_TREE_MOCK,
+      connections: [
+        {
+          id: `medium-${medium}`,
+          from: { point: { x: 0, y: 0 } },
+          to: { point: { x: 5, y: 5 } },
+          medium,
+        },
+      ],
+    });
+
+    expect(component.renderedConnections()[0].color).toBe(color);
+  });
+
   it('emits selected equipment ids', () => {
     const selected: string[] = [];
     component.equipmentSelected.subscribe((equipmentId) =>
@@ -143,6 +191,15 @@ describe('ProductionTreeDiagramView', () => {
     expect(updates[0].zoom).toBe(1.1);
     expect(updates[0].panX).toBeCloseTo(-80);
     expect(updates[0].panY).toBe(-49);
+
+    component.onWheel({
+      clientX: 400,
+      clientY: 245,
+      deltaY: 1,
+      preventDefault,
+    } as unknown as WheelEvent);
+    expect(updates[1].zoom).toBeCloseTo(1 / 1.1);
+    expect(preventDefault).toHaveBeenCalledTimes(2);
   });
 
   it('pans the diagram from pointer movement and ends the pan on pointer up', () => {
@@ -165,10 +222,11 @@ describe('ProductionTreeDiagramView', () => {
     ) as HTMLElement;
     const capture = vi.fn();
     const release = vi.fn();
+    let hasCapture = true;
     Object.defineProperties(viewport, {
       setPointerCapture: { value: capture },
       releasePointerCapture: { value: release },
-      hasPointerCapture: { value: () => true },
+      hasPointerCapture: { value: () => hasCapture },
     });
 
     component.onPointerDown({
@@ -196,5 +254,53 @@ describe('ProductionTreeDiagramView', () => {
 
     expect(release).toHaveBeenCalledWith(7);
     expect(svg.classList.contains('is-panning')).toBe(false);
+
+    hasCapture = false;
+    component.onPointerDown({
+      button: 0,
+      pointerId: 8,
+      clientX: 100,
+      clientY: 100,
+      target: viewport,
+      currentTarget: viewport,
+    } as unknown as PointerEvent);
+    component.onPointerUp({
+      pointerId: 8,
+      currentTarget: viewport,
+    } as unknown as PointerEvent);
+    expect(release).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores non-primary pointer starts and pointer events without an active pan', () => {
+    const updates: DiagramViewport[] = [];
+    component.viewportChanged.subscribe((viewport) => updates.push(viewport));
+    const viewport = (fixture.nativeElement as HTMLElement).querySelector(
+      '.production-tree__viewport',
+    ) as HTMLElement;
+
+    component.onPointerDown({
+      button: 2,
+      pointerId: 9,
+      clientX: 100,
+      clientY: 100,
+      target: viewport,
+      currentTarget: viewport,
+    } as unknown as PointerEvent);
+    component.onPointerMove({
+      pointerId: 9,
+      clientX: 150,
+      clientY: 150,
+    } as PointerEvent);
+    component.onPointerUp({
+      pointerId: 9,
+      currentTarget: viewport,
+    } as unknown as PointerEvent);
+
+    expect(updates).toEqual([]);
+    expect(
+      (fixture.nativeElement as HTMLElement)
+        .querySelector('svg')
+        ?.classList.contains('is-panning'),
+    ).toBe(false);
   });
 });
